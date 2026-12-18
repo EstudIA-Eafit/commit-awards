@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Votación · Commit Awards · Celebramos la mejor versión</title>
+  <meta name="description" content="Vota por los mejores trabajos finales en Commit Awards.">
+  <meta name="theme-color" content="#0d1020">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f2c14e' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M2.5 12H8.5M15.5 12h6M12 8.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/votar.css">
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"
+          integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7"
+          crossorigin="anonymous"></script>
+  <script type="module" src="js/votar.js"></script>
+</head>
+<body class="pagina-voto">
+  <header class="cabecera">
+    <div class="marca">
+      <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M2.5 12H8.5M15.5 12h6M12 8.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7z"/></svg>
+      <div>
+        <div class="marca-nombre">Commit Awards</div>
+        <p class="lema">Celebramos la mejor versión</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="principal" class="contenido">
+    <div id="banner-red" class="banner-red" role="status" hidden>
+      Sin conexión. Tus votos no se guardarán hasta que vuelva la conexión.
+    </div>
+
+    <section id="v-cargando" class="vista" aria-labelledby="t-cargando">
+      <h1 id="t-cargando" tabindex="-1" class="cargando">Conectando…</h1>
+      <p class="ayuda">No necesitas registrarte ni dar tus datos.</p>
+    </section>
+
+    <section id="v-error" class="vista" aria-labelledby="t-error" hidden>
+      <h1 id="t-error" tabindex="-1">No pudimos conectarnos</h1>
+      <p id="error-texto" class="mensaje-error"></p>
+      <button type="button" id="btn-reintentar" class="btn">Reintentar</button>
+    </section>
+
+    <section id="v-quien" class="vista" aria-labelledby="t-quien" hidden>
+      <h1 id="t-quien" tabindex="-1">¿Cuál es tu proyecto?</h1>
+      <p class="ayuda">Así no aparecerá entre tus opciones: nadie vota por sí mismo. No guardamos tu nombre.</p>
+      <form id="form-quien" novalidate>
+        <fieldset class="opciones">
+          <legend class="sr-only">Elige tu proyecto</legend>
+          <div id="lista-quien"></div>
+        </fieldset>
+        <p id="error-quien" class="error-campo" role="alert"></p>
+        <button type="submit" class="btn btn-ancho">Continuar</button>
+      </form>
+    </section>
+
+    <section id="v-espera" class="vista centrada" aria-labelledby="t-espera" hidden>
+      <div class="pulso" aria-hidden="true"></div>
+      <h1 id="t-espera" tabindex="-1">La votación abre pronto</h1>
+      <p>Deja esta pantalla abierta: cambiará sola cuando empiece.</p>
+      <p class="mi-proyecto"><span id="espera-mio"></span></p>
+      <button type="button" class="btn btn-sec" data-accion="cambiar-mio">Cambiar mi proyecto</button>
+    </section>
+
+    <section id="v-tarjeta" class="vista" aria-labelledby="t-categoria" hidden>
+      <div class="avance">
+        <p id="avance-texto" class="avance-texto"></p>
+        <div class="barra" aria-hidden="true"><div id="avance-barra" class="barra-relleno"></div></div>
+      </div>
+      <article class="tarjeta tarjeta-categoria">
+        <div class="categoria-cabeza">
+          <span id="categoria-icono" class="categoria-icono"></span>
+          <h1 id="t-categoria" tabindex="-1"></h1>
+        </div>
+        <p id="categoria-desc" class="categoria-desc"></p>
+        <fieldset class="opciones" id="opciones-voto">
+          <legend id="leyenda-voto" class="sr-only"></legend>
+          <div id="lista-voto"></div>
+        </fieldset>
+        <p id="estado-voto" class="estado-voto" role="status" aria-live="polite"></p>
+      </article>
+      <nav class="navegacion" aria-label="Categorías">
+        <button type="button" id="btn-anterior" class="btn btn-sec">Anterior</button>
+        <button type="button" id="btn-siguiente" class="btn">Siguiente</button>
+      </nav>
+      <button type="button" class="btn btn-sec btn-ancho" data-accion="revisar">Revisar mis votos</button>
+    </section>
+
+    <section id="v-revision" class="vista" aria-labelledby="t-revision" hidden>
+      <h1 id="t-revision" tabindex="-1">Revisa tus votos</h1>
+      <p class="ayuda">Puedes cambiar cualquiera mientras la votación siga abierta.</p>
+      <ol id="lista-revision" class="lista-revision"></ol>
+      <p id="error-revision" class="mensaje-error" role="alert" hidden></p>
+      <button type="button" id="btn-listo" class="btn btn-ancho">Listo</button>
+    </section>
+
+    <section id="v-gracias" class="vista centrada" aria-labelledby="t-gracias" hidden>
+      <div class="sello" aria-hidden="true">
+        <span class="sello-punto"></span><span class="sello-linea"></span><span class="sello-punto sello-punto-final"></span>
+      </div>
+      <h1 id="t-gracias" tabindex="-1">¡Gracias por votar!</h1>
+      <p class="gracias-marca"><strong>Commit Awards</strong><br><span class="lema">Celebramos la mejor versión</span></p>
+      <p id="gracias-resumen" class="gracias-resumen"></p>
+      <p class="ayuda">Puedes cambiar tus votos hasta que la votación cierre.</p>
+      <button type="button" class="btn btn-sec" data-accion="revisar">Revisar o cambiar mis votos</button>
+    </section>
+
+    <section id="v-cerrada" class="vista centrada" aria-labelledby="t-cerrada" hidden>
+      <h1 id="t-cerrada" tabindex="-1">La votación cerró</h1>
+      <p class="destacado">Mira la pantalla principal.</p>
+      <p class="lema">Commit Awards · Celebramos la mejor versión</p>
+    </section>
+  </main>
+
+  <div id="avisos" class="avisos" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,333 @@
+/* Página de votación: pensada para celular (desde 360 px). */
+
+.pagina-voto {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.cabecera {
+  padding: 0.9rem 1rem 0.4rem;
+  max-width: 34rem;
+  margin: 0 auto;
+}
+
+.cabecera .marca-nombre {
+  font-size: 1.15rem;
+}
+
+.cabecera .lema {
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.contenido {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 0.5rem 1rem 2rem;
+}
+
+.vista h1 {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+}
+
+.centrada {
+  text-align: center;
+  padding-top: 2rem;
+}
+
+.btn-ancho {
+  width: 100%;
+  margin-top: 0.75rem;
+}
+
+.destacado {
+  font-size: 1.25rem;
+  color: var(--oro-claro);
+}
+
+.banner-red {
+  margin-bottom: 1rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  background: #4a1d2a;
+  border: 1px solid var(--rojo);
+}
+
+/* ---------- Opciones (radios grandes) ---------- */
+.opciones {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.opcion {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 56px;
+  margin-bottom: 0.6rem;
+  padding: 0.7rem 0.9rem;
+  border: 2px solid var(--borde);
+  border-radius: 12px;
+  background: var(--fondo-2);
+  cursor: pointer;
+  font-weight: 400;
+}
+
+.opcion input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.opcion-marca {
+  flex: none;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  border: 2px solid var(--texto-suave);
+  display: grid;
+  place-items: center;
+}
+
+.opcion input:checked + .opcion-marca {
+  border-color: var(--oro);
+  background: var(--oro);
+  box-shadow: inset 0 0 0 4px var(--fondo-2);
+}
+
+.opcion:has(input:checked) {
+  border-color: var(--oro);
+  background: #2a2a3f;
+}
+
+.opcion:has(input:focus-visible) {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+
+.opcion:has(input:disabled) {
+  cursor: progress;
+  opacity: 0.75;
+}
+
+.opcion-texto {
+  display: grid;
+  min-width: 0;
+}
+
+.opcion-nombre {
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.opcion-autores {
+  font-size: 0.88rem;
+  color: var(--texto-suave);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Avance ---------- */
+.avance {
+  margin-bottom: 0.9rem;
+}
+
+.avance-texto {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 0.35rem;
+  font-size: 0.92rem;
+  color: var(--texto-suave);
+}
+
+.barra {
+  height: 8px;
+  background: var(--superficie-2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.barra-relleno {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--menta), var(--oro));
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+/* ---------- Tarjeta de categoría ---------- */
+.categoria-cabeza {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.categoria-cabeza h1 {
+  margin: 0;
+  font-size: 1.45rem;
+}
+
+.categoria-icono {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: #2b2a3d;
+  color: var(--oro);
+}
+
+.categoria-icono .icono {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+.categoria-desc {
+  margin: 0.75rem 0 1rem;
+  color: var(--texto-suave);
+}
+
+.estado-voto {
+  min-height: 1.5em;
+  margin: 0.3rem 0 0;
+  font-weight: 600;
+}
+
+.estado-voto.ok {
+  color: var(--menta);
+}
+
+.estado-voto.error {
+  color: var(--rojo);
+}
+
+.navegacion {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.navegacion .btn {
+  flex: 1;
+}
+
+/* ---------- Revisión ---------- */
+.lista-revision {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.lista-revision li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  background: var(--fondo-2);
+}
+
+.revision-texto {
+  display: grid;
+  min-width: 0;
+}
+
+.revision-cat {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.revision-voto {
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.revision-voto.vacio {
+  color: var(--oro-claro);
+  font-weight: 500;
+  font-style: italic;
+}
+
+.revision-voto.alerta {
+  color: var(--rojo);
+}
+
+/* ---------- Espera ---------- */
+.pulso {
+  width: 4.5rem;
+  height: 4.5rem;
+  margin: 0 auto 1.5rem;
+  border-radius: 50%;
+  border: 3px solid var(--oro);
+  animation: latido 2s ease-in-out infinite;
+}
+
+@keyframes latido {
+  0%, 100% { transform: scale(0.9); opacity: 0.6; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
+
+.mi-proyecto {
+  color: var(--texto-suave);
+}
+
+/* ---------- Gracias ---------- */
+.sello {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+  width: 12rem;
+}
+
+.sello-punto {
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  border: 3px solid var(--menta);
+  flex: none;
+}
+
+.sello-punto-final {
+  border-color: var(--oro);
+  background: var(--oro);
+  animation: aparecer 0.5s 0.9s both cubic-bezier(.2, 1.6, .5, 1);
+}
+
+.sello-linea {
+  height: 3px;
+  flex: 1;
+  background: linear-gradient(90deg, var(--menta), var(--oro));
+  transform-origin: left;
+  animation: trazar 0.9s ease-out both;
+}
+
+@keyframes trazar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes aparecer {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+.gracias-marca {
+  font-size: 1.1rem;
+}
+
+.gracias-resumen {
+  font-family: var(--mono);
+  color: var(--menta);
+  overflow-wrap: anywhere;
+}
