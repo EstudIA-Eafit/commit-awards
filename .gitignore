@@ -1,0 +1,20 @@
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# Dependencias y registros (el sitio no usa ninguna instalada)
+node_modules/
+npm-debug.log*
+*.log
+
+# Variables locales: nunca subas claves secretas
+.env
+.env.*
+
+# Herramientas locales
+.graphify/
+.graphifyignore
