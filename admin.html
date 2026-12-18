@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Panel · Commit Awards · Celebramos la mejor versión</title>
+  <meta name="theme-color" content="#0d1020">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f2c14e' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M2.5 12H8.5M15.5 12h6M12 8.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"
+          integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7"
+          crossorigin="anonymous"></script>
+  <script type="module" src="js/admin.js"></script>
+</head>
+<body class="pagina-admin">
+  <header class="cabecera-admin">
+    <div class="marca">
+      <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M2.5 12H8.5M15.5 12h6M12 8.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7z"/></svg>
+      <div>
+        <div class="marca-nombre">Commit Awards · Panel</div>
+        <p class="lema">Celebramos la mejor versión</p>
+      </div>
+    </div>
+    <div id="sesion" class="sesion" hidden>
+      <span id="sesion-correo" class="sesion-correo"></span>
+      <button type="button" class="btn btn-sec" data-accion="salir">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main id="principal" class="contenido-admin">
+    <section id="a-cargando" class="vista-admin">
+      <h1 class="cargando" tabindex="-1">Cargando…</h1>
+    </section>
+
+    <section id="a-error" class="vista-admin" hidden>
+      <h1 tabindex="-1">No se pudo iniciar el panel</h1>
+      <p id="a-error-texto" class="mensaje-error"></p>
+      <button type="button" class="btn" data-accion="reintentar">Reintentar</button>
+    </section>
+
+    <section id="a-login" class="vista-admin vista-estrecha" hidden>
+      <h1 tabindex="-1">Inicia sesión</h1>
+      <p>Escribe tu correo de administración. Te enviaremos un enlace mágico: al abrirlo volverás a esta página con la sesión iniciada.</p>
+      <p id="login-nota" class="mensaje-error" role="alert" hidden></p>
+      <form id="form-login" class="tarjeta" novalidate>
+        <div class="campo">
+          <label for="login-correo">Correo</label>
+          <input id="login-correo" name="correo" type="email" autocomplete="email" inputmode="email" required aria-describedby="login-error">
+          <p id="login-error" class="error-campo" role="alert"></p>
+        </div>
+        <button type="submit" class="btn">Enviarme el enlace</button>
+      </form>
+      <p id="login-enviado" class="aviso-enviado" role="status" hidden></p>
+    </section>
+
+    <section id="a-sin-acceso" class="vista-admin vista-estrecha" hidden>
+      <h1 tabindex="-1">Sin acceso</h1>
+      <p>Este correo no está autorizado para usar el panel.</p>
+      <button type="button" class="btn" data-accion="salir">Cerrar sesión</button>
+    </section>
+
+    <div id="a-panel" hidden></div>
+  </main>
+
+  <!-- El panel solo se construye si el correo está en admins. -->
+  <template id="tpl-panel">
+    <h1 class="sr-only" tabindex="-1">Panel de control</h1>
+    <nav class="atajos" aria-label="Páginas del evento">
+      <a id="enlace-gala" class="btn btn-sec" target="_blank" rel="noopener">Abrir la gala ↗</a>
+      <a id="enlace-voto" class="btn btn-sec" target="_blank" rel="noopener">Abrir la votación ↗</a>
+    </nav>
+
+    <section class="tarjeta bloque" aria-labelledby="t-fase">
+      <h2 id="t-fase">Fase del evento</h2>
+      <p class="fase-actual">Fase actual: <strong id="fase-actual" class="pastilla">—</strong></p>
+      <div class="botones-fase" id="botones-fase">
+        <button type="button" class="btn btn-sec" data-fase="preparando">1 · Preparando</button>
+        <button type="button" class="btn btn-sec" data-fase="abierta">2 · Abrir votación</button>
+        <button type="button" class="btn btn-sec" data-fase="cerrada">3 · Cerrar votación</button>
+        <button type="button" class="btn btn-sec" data-fase="revelando">4 · Empezar revelación</button>
+      </div>
+      <p id="fase-revelando" class="ayuda"></p>
+    </section>
+
+    <section class="tarjeta bloque" aria-labelledby="t-avance">
+      <h2 id="t-avance">Avance en vivo</h2>
+      <dl class="cifras">
+        <div><dt>Votos</dt><dd id="a-votos">—</dd></div>
+        <div><dt>Votantes</dt><dd id="a-votantes">—</dd></div>
+      </dl>
+      <p class="ayuda">Si hay más votantes que personas conectadas, alguien abrió la votación en más de un dispositivo.</p>
+    </section>
+
+    <section class="tarjeta bloque" aria-labelledby="t-resultados">
+      <div class="bloque-cabeza">
+        <h2 id="t-resultados">Resultados (solo admins)</h2>
+        <button type="button" class="btn btn-sec" id="btn-resultados">Actualizar</button>
+      </div>
+      <div id="resultados"></div>
+    </section>
+
+    <section class="tarjeta bloque" aria-labelledby="t-proyectos" id="editor-proyectos">
+      <h2 id="t-proyectos">Proyectos</h2>
+    </section>
+
+    <section class="tarjeta bloque" aria-labelledby="t-categorias" id="editor-categorias">
+      <h2 id="t-categorias">Categorías</h2>
+    </section>
+
+    <section class="tarjeta bloque bloque-peligro" aria-labelledby="t-ensayo">
+      <h2 id="t-ensayo">Ensayo</h2>
+      <p>Borra todos los votos y vuelve a la fase “Preparando”. Úsalo después del ensayo, nunca durante la gala.</p>
+      <button type="button" class="btn btn-peligro" id="btn-reiniciar">Reiniciar votos</button>
+      <div id="herramientas-demo" class="herramientas-demo" hidden>
+        <h3>Herramientas del modo simulado</h3>
+        <button type="button" class="btn btn-sec" id="btn-simular">Simular 12 votantes</button>
+        <button type="button" class="btn btn-sec" id="btn-restablecer">Restablecer datos de prueba</button>
+      </div>
+    </section>
+  </template>
+
+  <div id="avisos" class="avisos" aria-live="polite"></div>
+</body>
+</html>

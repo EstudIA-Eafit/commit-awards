@@ -1,0 +1,306 @@
+/* Panel de administración */
+
+.cabecera-admin {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.cabecera-admin .lema {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.sesion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.sesion-correo {
+  color: var(--texto-suave);
+  overflow-wrap: anywhere;
+}
+
+.contenido-admin {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 0 1rem 4rem;
+}
+
+.vista-estrecha {
+  max-width: 32rem;
+}
+
+.vista-admin h1 {
+  font-family: var(--serif);
+}
+
+.aviso-enviado {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--menta);
+  background: #12332e;
+  border-radius: 8px;
+}
+
+.atajos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.bloque {
+  margin-bottom: 1.25rem;
+}
+
+.bloque h2 {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+}
+
+.bloque h3 {
+  font-size: 1.05rem;
+  margin-top: 1rem;
+}
+
+.bloque-cabeza {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.bloque-cabeza h2 {
+  margin: 0;
+}
+
+/* Fase */
+.pastilla {
+  display: inline-block;
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+  background: var(--superficie-2);
+  border: 1px solid var(--borde);
+}
+
+.pastilla[data-fase="abierta"] {
+  color: #0d1020;
+  background: var(--menta);
+}
+
+.pastilla[data-fase="revelando"] {
+  color: #1d1505;
+  background: var(--oro);
+}
+
+.botones-fase {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.6rem;
+}
+
+.botones-fase .btn[aria-pressed="true"] {
+  opacity: 1;
+  background: var(--superficie-2);
+  border-color: var(--oro);
+  color: var(--oro-claro);
+}
+
+/* Cifras */
+.cifras {
+  display: flex;
+  gap: 1rem;
+  margin: 0 0 0.5rem;
+}
+
+.cifras div {
+  display: grid;
+  padding: 0.6rem 1.2rem;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  background: var(--fondo-2);
+}
+
+.cifras dt {
+  order: 2;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.cifras dd {
+  order: 1;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--oro);
+}
+
+/* Resultados */
+#resultados {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla th,
+.tabla td {
+  padding: 0.4rem 0.5rem;
+  border-bottom: 1px solid var(--borde);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.tabla .num {
+  text-align: right;
+  font-family: var(--mono);
+  width: 4.5rem;
+}
+
+.tabla tr.lider td {
+  color: var(--oro-claro);
+  font-weight: 650;
+}
+
+.etiqueta-lider {
+  color: var(--menta);
+  font-weight: 500;
+}
+
+/* Editor */
+.form-editor {
+  padding: 1rem;
+  border: 1px dashed var(--borde);
+  border-radius: 12px;
+}
+
+.form-editor h3 {
+  margin-top: 0;
+}
+
+.form-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.icono-selector {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.icono-vista {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--superficie-2);
+  color: var(--oro);
+}
+
+.icono-vista .icono {
+  width: 26px;
+  height: 26px;
+}
+
+.lista-editor {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.fila-editor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  background: var(--fondo-2);
+}
+
+.fila-texto {
+  display: grid;
+  min-width: 0;
+  flex: 1 1 14rem;
+}
+
+.fila-titulo {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.icono-fila {
+  width: 1.2rem;
+  height: 1.2rem;
+  color: var(--oro);
+  flex: none;
+}
+
+.fila-sub {
+  color: var(--texto-suave);
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+
+.fila-enlace {
+  font-size: 0.92rem;
+}
+
+.fila-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.fila-acciones .btn {
+  padding: 0.4rem 0.8rem;
+}
+
+.btn-borrar {
+  color: var(--rojo);
+  border-color: #6b3242;
+}
+
+.bloque-peligro {
+  border-color: #6b3242;
+}
+
+.herramientas-demo {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--borde);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.herramientas-demo h3 {
+  width: 100%;
+  margin: 0;
+}
