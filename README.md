@@ -43,7 +43,7 @@ commit-awards/
    - **Anonymous sign-ins** (inicio de sesión anónimo): actívalo y guarda.
      Es lo que da a cada celular su propio usuario sin pedir datos.
    - **Email**: viene activado por defecto. Revisa que siga así. Lo usa el
-     enlace mágico del panel.
+     acceso al panel (contraseña o enlace mágico).
 3. Abre **SQL Editor → New query**. Copia todo el contenido de
    [`supabase.sql`](supabase.sql) y, **antes de ejecutarlo**, cambia
    `TU-CORREO-AQUI` (al final del archivo) por el correo con el que vas a
@@ -59,6 +59,19 @@ commit-awards/
 > Si el editor muestra una advertencia sobre "operaciones destructivas", es por
 > las líneas `drop policy if exists` (solo reemplazan políticas con el mismo
 > nombre). Puedes confirmar.
+
+4. Crea tu usuario de administración con contraseña, para entrar al panel sin
+   depender del correo: **Authentication → Users → Add user → Create new
+   user**. Escribe el **mismo correo** que pusiste en `supabase.sql`, una
+   contraseña, marca **Auto Confirm User** y pulsa **Create user**.
+   - Así no se envía ningún correo, no aplica el límite de envíos por hora y
+     no dependes de las Redirect URLs.
+   - Si el usuario ya existe (pedir un enlace mágico lo crea sin contraseña),
+     bórralo en esa lista (menú de la fila → **Delete user**) y créalo de nuevo
+     con contraseña. Es seguro: tu permiso de admin depende del correo en la
+     tabla `admins`, no del usuario.
+   - Nadie más puede entrar al panel aunque se cree una cuenta: solo los
+     correos de la tabla `admins` ven algo.
 
 ## 2. Copiar la URL y la clave pública
 
@@ -133,7 +146,9 @@ subcarpeta `/commit-awards/` sin cambiar nada.
 carpeta con `python -m http.server 8000`. Git ignora `config.js`, así que no
 se sube.
 
-## 4. Configurar las URL de redirección (para el enlace mágico)
+## 4. Configurar las URL de redirección (solo si usas el enlace mágico)
+
+Si entras al panel con contraseña (paso 1.4), este paso es opcional.
 
 En Supabase, abre **Authentication → URL Configuration**:
 
@@ -162,8 +177,8 @@ Tienes que saber esto del correo:
 
 Hazlo con tu computador (panel y gala) y un celular (votación).
 
-1. En el computador abre `admin.html`, escribe tu correo, abre el enlace del
-   correo y comprueba que aparece el panel. Carga 2 o 3 proyectos de prueba en
+1. En el computador abre `admin.html`, entra con tu correo y contraseña y
+   comprueba que aparece el panel. Carga 2 o 3 proyectos de prueba en
    **Proyectos**.
 2. En otra pestaña del mismo navegador abre **Abrir la gala ↗**. Debes ver el
    QR, la dirección escrita y el contador en 0.
@@ -205,7 +220,7 @@ Pages, `?demo` se ignora.
 **Antes de empezar (30 minutos antes)**
 
 1. En el computador que comparte pantalla, abre `admin.html` y comprueba que la
-   sesión sigue iniciada. Si no, pide el enlace ahora.
+   sesión sigue iniciada. Si no, entra con tu correo y contraseña.
 2. Carga o revisa los proyectos (nombre, autores y enlace) y el orden de las
    categorías. Si quedaron votos del ensayo, usa **Reiniciar votos**.
 3. Con **Abrir la gala ↗** abre la gala en otra ventana, ponla en pantalla
@@ -235,6 +250,7 @@ Pages, `?demo` se ignora.
 | Un celular no cambia de fase | Espera unos 15 segundos (revisa solo) o pide que recargue la página. Sus votos se conservan. |
 | La gala se recargó o se cerró | Ábrela de nuevo. Retoma el paso en que iba (o la categoría guardada si se abrió en el navegador del panel). |
 | La gala muestra "Reconectando…" | Revisa el internet del computador. El contador vuelve solo. |
+| No puedes entrar al panel | Entra con correo y contraseña (paso 1.4). Si dice "Correo o contraseña incorrectos", cambia la contraseña desde **Authentication → Users**. |
 | El enlace mágico no llega o caducó | Espera 60 segundos y pide otro. Revisa el spam y las **Redirect URLs** del paso 4. |
 | "Sin acceso" en el panel | El correo no está en `admins`: agrégalo con la línea del paso 1. |
 | "El inicio de sesión anónimo no está activado" | Activa **Anonymous sign-ins** (paso 1). |

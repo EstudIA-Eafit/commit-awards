@@ -105,6 +105,15 @@ export function crearDatosSimulados() {
       return { id: idVotante(), correo: null, anonimo: true };
     },
 
+    async entrarConClave(correo, clave) {
+      await red();
+      // En el modo simulado la contraseña "incorrecta" falla; cualquier otra entra.
+      if (clave === 'incorrecta') throw new ErrorApp('Correo o contraseña incorrectos.', 'permiso');
+      localStorage.setItem(CLAVE_ADMIN, correo.toLowerCase());
+      setTimeout(() => avisarSesion('SIGNED_IN'), 0);
+      return { id: 'demo-admin', correo: correo.toLowerCase(), anonimo: false };
+    },
+
     async enviarEnlace(correo) {
       await red();
       // En el modo simulado no hay correo: la sesión se abre de inmediato.

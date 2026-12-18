@@ -55,6 +55,12 @@ export function crearDatosSupabase(cfg) {
       return usuarioDe(data.user);
     },
 
+    async entrarConClave(correo, clave) {
+      const { data, error } = await sb.auth.signInWithPassword({ email: correo, password: clave });
+      if (error) throw traducirError(error);
+      return usuarioDe(data.user);
+    },
+
     async enviarEnlace(correo) {
       const destino = new URL('admin.html', location.href);
       destino.search = '';

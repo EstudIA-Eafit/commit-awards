@@ -43,15 +43,22 @@
 
     <section id="a-login" class="vista-admin vista-estrecha" hidden>
       <h1 tabindex="-1">Inicia sesión</h1>
-      <p>Escribe tu correo de administración. Te enviaremos un enlace mágico: al abrirlo volverás a esta página con la sesión iniciada.</p>
+      <p>Entra con el correo y la contraseña del usuario que creaste en Supabase (Authentication → Users).</p>
       <p id="login-nota" class="mensaje-error" role="alert" hidden></p>
       <form id="form-login" class="tarjeta" novalidate>
         <div class="campo">
           <label for="login-correo">Correo</label>
-          <input id="login-correo" name="correo" type="email" autocomplete="email" inputmode="email" required aria-describedby="login-error">
-          <p id="login-error" class="error-campo" role="alert"></p>
+          <input id="login-correo" name="correo" type="email" autocomplete="username" inputmode="email" required aria-describedby="login-error">
         </div>
-        <button type="submit" class="btn">Enviarme el enlace</button>
+        <div class="campo">
+          <label for="login-clave">Contraseña</label>
+          <input id="login-clave" name="clave" type="password" autocomplete="current-password" aria-describedby="login-error">
+        </div>
+        <p id="login-error" class="error-campo" role="alert"></p>
+        <div class="form-botones">
+          <button type="submit" class="btn" id="btn-entrar">Entrar</button>
+          <button type="button" class="btn btn-sec" id="btn-enlace">Prefiero un enlace mágico por correo</button>
+        </div>
       </form>
       <p id="login-enviado" class="aviso-enviado" role="status" hidden></p>
     </section>

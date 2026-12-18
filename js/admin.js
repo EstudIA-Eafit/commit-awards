@@ -104,33 +104,62 @@ async function evaluarSesion() {
   }
 }
 
+/** Valida el formulario de acceso. Devuelve { correo, clave } o null (y muestra el error). */
+function validarLogin(conClave) {
+  const entradaCorreo = $('login-correo');
+  const entradaClave = $('login-clave');
+  const correo = entradaCorreo.value.trim();
+  const clave = entradaClave.value;
+  let error = '';
+  let invalida = null;
+  if (!correo) {
+    error = 'Escribe tu correo.';
+    invalida = entradaCorreo;
+  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) {
+    error = 'Ese correo no parece válido. Revisa que tenga la forma nombre@dominio.com.';
+    invalida = entradaCorreo;
+  } else if (conClave && !clave) {
+    error = 'Escribe tu contraseña.';
+    invalida = entradaClave;
+  }
+  $('login-error').textContent = error;
+  entradaCorreo.setAttribute('aria-invalid', invalida === entradaCorreo ? 'true' : 'false');
+  entradaClave.setAttribute('aria-invalid', invalida === entradaClave ? 'true' : 'false');
+  if (invalida) {
+    invalida.focus();
+    return null;
+  }
+  return { correo, clave };
+}
+
+// Entrar con correo y contraseña (no envía correos ni usa redirecciones).
 $('form-login').addEventListener('submit', async (e) => {
   e.preventDefault();
-  const entrada = $('login-correo');
-  const correo = entrada.value.trim();
-  const error = $('login-error');
-  if (!correo) {
-    error.textContent = 'Escribe tu correo.';
-  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) {
-    error.textContent = 'Ese correo no parece válido. Revisa que tenga la forma nombre@dominio.com.';
-  } else {
-    error.textContent = '';
-  }
-  entrada.setAttribute('aria-invalid', error.textContent ? 'true' : 'false');
-  if (error.textContent) {
-    entrada.focus();
-    return;
-  }
-  const boton = e.target.querySelector('button[type="submit"]');
+  const datos = validarLogin(true);
+  if (!datos) return;
   try {
-    await conBotonOcupado(boton, () => a.datos.enviarEnlace(correo), 'Enviando…');
+    await conBotonOcupado($('btn-entrar'), () => a.datos.entrarConClave(datos.correo, datos.clave), 'Entrando…');
+    $('login-clave').value = '';
+    await evaluarSesion();
+  } catch (err) {
+    $('login-error').textContent = err.message;
+    $('login-clave').focus();
+  }
+});
+
+// Alternativa: enlace mágico por correo.
+$('btn-enlace').addEventListener('click', async () => {
+  const datos = validarLogin(false);
+  if (!datos) return;
+  try {
+    await conBotonOcupado($('btn-enlace'), () => a.datos.enviarEnlace(datos.correo), 'Enviando…');
     const enviado = $('login-enviado');
     enviado.textContent = a.datos.demo
       ? 'Modo simulado: sesión iniciada sin correo.'
-      : `Listo. Revisa tu bandeja (y la carpeta de spam) en ${correo} y abre el enlace desde este mismo dispositivo. Caduca en 1 hora.`;
+      : `Listo. Revisa tu bandeja (y la carpeta de spam) en ${datos.correo} y abre el enlace desde este mismo dispositivo. Caduca en 1 hora.`;
     enviado.hidden = false;
   } catch (err) {
-    error.textContent = `No se pudo enviar el enlace. ${err.message}`;
+    $('login-error').textContent = `No se pudo enviar el enlace. ${err.message}`;
   }
 });
 

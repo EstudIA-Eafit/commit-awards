@@ -27,7 +27,16 @@ export function traducirError(error) {
     return new ErrorApp('El inicio de sesión anónimo no está activado en Supabase. Avísale a quien organiza.', 'config');
   }
   if (/rate limit|too many requests|security purposes/i.test(msg) || error?.status === 429) {
-    return new ErrorApp('Demasiados intentos seguidos. Espera un minuto e inténtalo de nuevo.', 'red');
+    return new ErrorApp('Demasiados intentos seguidos. Espera unos minutos e inténtalo de nuevo (el envío de correos tiene un límite por hora; entrar con contraseña no lo usa).', 'red');
+  }
+  if (/invalid login credentials/i.test(msg)) {
+    return new ErrorApp('Correo o contraseña incorrectos.', 'permiso');
+  }
+  if (/email not confirmed/i.test(msg)) {
+    return new ErrorApp('Ese usuario no está confirmado. En Supabase, créalo marcando "Auto Confirm User" o confírmalo en Authentication → Users.', 'config');
+  }
+  if (/email logins are disabled|email provider is disabled|signups not allowed/i.test(msg)) {
+    return new ErrorApp('El acceso con correo está desactivado en Supabase (Authentication → Sign In / Providers → Email).', 'config');
   }
   if (/resultados aún no están disponibles/i.test(msg)) {
     return new ErrorApp('Los resultados aún no están disponibles.', 'permiso');
