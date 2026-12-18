@@ -1,5 +1,9 @@
-// Configuración de Commit Awards.
-// Completa estos dos valores con los de tu proyecto de Supabase (ver README.md).
+// Plantilla de configuración de Commit Awards.
+//
+// - En GitHub Pages, config.js se genera solo al publicar, con los secretos
+//   SUPABASE_URL y SUPABASE_ANON_KEY del repositorio (ver README.md).
+// - Para probar en tu computador contra Supabase real: copia este archivo
+//   como config.js (que git ignora) y completa los dos valores.
 //
 // - SUPABASE_URL: la "Project URL", por ejemplo https://abcdefghijkl.supabase.co
 // - SUPABASE_ANON_KEY: la clave pública ("anon public" o "Publishable key",

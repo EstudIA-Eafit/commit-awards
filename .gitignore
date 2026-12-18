@@ -11,6 +11,9 @@ node_modules/
 npm-debug.log*
 *.log
 
+# Configuración local: en GitHub Pages config.js se genera desde los secretos
+config.js
+
 # Variables locales: nunca subas claves secretas
 .env
 .env.*

@@ -22,7 +22,8 @@ revelación de los ganadores.
 ```
 commit-awards/
 ├─ index.html  gala.html  admin.html
-├─ config.js        ← aquí van tu URL y tu clave pública de Supabase
+├─ config.example.js ← plantilla; config.js se genera al publicar (no se sube)
+├─ .github/         flujo de publicación que genera config.js desde los secretos
 ├─ supabase.sql     ← todo lo que se ejecuta en el editor SQL de Supabase
 ├─ css/             base.css, votar.css, gala.css, admin.css
 └─ js/              cliente.js, datos.js, simulado.js, ui.js, iconos.js,
@@ -59,7 +60,7 @@ commit-awards/
 > las líneas `drop policy if exists` (solo reemplazan políticas con el mismo
 > nombre). Puedes confirmar.
 
-## 2. Copiar la URL y la clave pública en `config.js`
+## 2. Copiar la URL y la clave pública
 
 1. En Supabase, pulsa el botón **Connect** (arriba en el panel del proyecto) o
    ve a **Project Settings → API Keys**.
@@ -69,52 +70,68 @@ commit-awards/
    claves heredadas, **anon public**. Cualquiera de las dos funciona. Supabase
    recomienda la *publishable* porque las claves heredadas se retirarán más
    adelante.
-4. Pega ambos valores en [`config.js`](config.js):
+4. **No las pegues en el código.** Las guardarás como secretos del repositorio
+   de GitHub en el paso 3, y la publicación genera `config.js` con ellas. El
+   archivo `config.js` está en `.gitignore`: el repositorio solo trae la
+   plantilla `config.example.js`.
 
-   ```js
-   window.COMMIT_AWARDS_CONFIG = {
-     SUPABASE_URL: 'https://abcdefghijkl.supabase.co',
-     SUPABASE_ANON_KEY: 'sb_publishable_xxxxxxxx',
-   };
-   ```
+**¿Qué protege el secreto y qué no?**
 
-**¿Por qué esta clave puede estar en un repositorio público y la
-`service_role` nunca?**
-
-- La clave pública (*anon* / *publishable*) solo identifica tu proyecto. Todo
-  lo que alguien puede hacer con ella lo deciden las políticas RLS de
-  `supabase.sql`. Con ella, cualquiera puede leer proyectos, categorías y la
-  fase, y guardar *sus propios* votos mientras la votación esté abierta. Nada
-  más. De todos modos viaja a cada navegador que abre el sitio, así que nunca
-  es secreta.
+- El secreto evita que la clave quede escrita en el código y en el historial de
+  git. Pero la clave pública (*anon* / *publishable*) **sigue siendo visible**
+  en el sitio publicado: el navegador de cada estudiante la necesita para
+  hablar con Supabase, y cualquiera puede verla con las herramientas del
+  navegador. No es un problema: está hecha para eso.
+- Lo que alguien puede hacer con ella lo deciden las políticas RLS de
+  `supabase.sql`: leer proyectos, categorías y la fase, y guardar *sus propios*
+  votos mientras la votación esté abierta. Nada más.
 - La clave **`service_role`** (o una **Secret key**, `sb_secret_...`) se salta
   todas las políticas RLS: con ella se podría leer quién votó qué, cambiar
-  votos o borrar la base de datos. **Nunca** va en el sitio, en `config.js` ni
-  en GitHub. El sitio se niega a arrancar si detecta una. Si alguna vez la
-  publicas por error, cámbiala de inmediato en **Project Settings → API Keys**.
+  votos o borrar la base de datos. **Nunca** va en el sitio, en `config.js`, en
+  GitHub ni en los secretos de este repositorio. La publicación falla a
+  propósito y el sitio se niega a arrancar si detectan una. Si alguna vez la
+  expones por error, cámbiala de inmediato en **Project Settings → API Keys**.
 
-## 3. Publicar en GitHub Pages
+## 3. Publicar en GitHub Pages (con GitHub Actions)
 
 1. En GitHub, crea un repositorio **público** llamado `commit-awards` (sin
    README, porque ya existe uno aquí).
-2. Súbelo desde esta carpeta (cambia `<usuario>` por tu usuario de GitHub):
+2. Guarda los dos valores como secretos: en el repositorio, ve a **Settings →
+   Secrets and variables → Actions → New repository secret** y crea:
+
+   | Name | Secret |
+   | --- | --- |
+   | `SUPABASE_URL` | la Project URL, por ejemplo `https://abcdefghijkl.supabase.co` |
+   | `SUPABASE_ANON_KEY` | la clave pública (`sb_publishable_...` o *anon public*) |
+
+3. Activa Pages con Actions: **Settings → Pages → Build and deployment →
+   Source → GitHub Actions**.
+4. Súbelo desde esta carpeta (cambia `<usuario>` por tu usuario de GitHub):
 
    ```bash
    git remote add origin https://github.com/<usuario>/commit-awards.git
    git push -u origin main
    ```
 
-3. En el repositorio, ve a **Settings → Pages**. En **Build and deployment →
-   Source** elige **Deploy from a branch**, luego la rama **main** y la carpeta
-   **/ (root)**, y pulsa **Save**.
-4. Al cabo de uno o dos minutos el sitio queda en
-   `https://<usuario>.github.io/commit-awards/`:
+5. Cada vez que subes cambios a `main`, el flujo
+   [`.github/workflows/publicar.yml`](.github/workflows/publicar.yml) copia solo
+   los archivos del sitio, genera `config.js` con los secretos y publica. Sigue
+   su avance en la pestaña **Actions**. Si creaste los secretos después del
+   primer `push`, vuelve a publicar desde **Actions → Publicar en GitHub Pages
+   → Run workflow**. Si falta un secreto, o si pusiste por error una clave
+   secreta, el flujo falla con un mensaje que lo explica.
+6. Al terminar, el sitio queda en `https://<usuario>.github.io/commit-awards/`:
    - Votación: `https://<usuario>.github.io/commit-awards/`
    - Gala: `https://<usuario>.github.io/commit-awards/gala.html`
    - Panel: `https://<usuario>.github.io/commit-awards/admin.html`
 
 Todas las rutas del sitio son relativas, así que funciona dentro de la
 subcarpeta `/commit-awards/` sin cambiar nada.
+
+**Probar en tu computador contra Supabase real (opcional):** copia
+`config.example.js` como `config.js`, completa los dos valores y sirve la
+carpeta con `python -m http.server 8000`. Git ignora `config.js`, así que no
+se sube.
 
 ## 4. Configurar las URL de redirección (para el enlace mágico)
 

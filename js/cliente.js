@@ -23,12 +23,12 @@ function rolDeJwt(clave) {
 
 function validarConfig(cfg) {
   if (!cfg || typeof cfg.SUPABASE_URL !== 'string' || typeof cfg.SUPABASE_ANON_KEY !== 'string') {
-    throw new ErrorApp('No se encontró config.js. Revisa que el archivo exista junto a esta página.', 'config');
+    throw new ErrorApp('No se encontró config.js. En GitHub Pages, revisa los secretos SUPABASE_URL y SUPABASE_ANON_KEY y que la última publicación haya terminado bien; en tu computador, copia config.example.js como config.js.', 'config');
   }
   const url = cfg.SUPABASE_URL.trim();
   const clave = cfg.SUPABASE_ANON_KEY.trim();
   if (url.includes('TU-PROYECTO') || clave.includes('TU-CLAVE') || !/^https:\/\/\S+$/.test(url)) {
-    throw new ErrorApp('Falta configurar config.js con la URL y la clave pública de Supabase.', 'config');
+    throw new ErrorApp('Falta configurar config.js con la URL y la clave pública de Supabase (en GitHub Pages se toma de los secretos del repositorio).', 'config');
   }
   if (clave.startsWith('sb_secret_') || rolDeJwt(clave) === 'service_role') {
     throw new ErrorApp(
